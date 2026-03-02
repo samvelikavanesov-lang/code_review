@@ -45,7 +45,7 @@ class UserService:
 
 
 def calc_stats(repo: InMemoryRepo) -> Dict[str, Any]:
-    users = repo.all().values()
+    users = list(repo.all().values())
     total = len(list(users))
     with_email = len([u for u in users if u.email])
     domains = {}

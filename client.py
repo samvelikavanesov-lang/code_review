@@ -1,6 +1,6 @@
 import asyncio
 import json
-from typing import Any, Dict, List
+from typing import Any, Dict
 from urllib.request import urlopen
 
 
@@ -13,4 +13,8 @@ class HttpClient:
 
 
 def is_valid_user(payload: Dict[str, Any]) -> bool:
-    return "id" in payload and "name" in payload and payload.get("email", "").count("@") >= 0
+    return (
+        "id" in payload
+        and "name" in payload
+        and payload.get("email", "").count("@") >= 1
+    )
